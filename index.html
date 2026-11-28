@@ -43,8 +43,8 @@
       padding: 25px 16px 18px; background: var(--paper); border-right: 1px solid var(--line);
     }
     .brand { display: flex; align-items: center; gap: 10px; padding: 0 11px; margin-bottom: 36px; }
-    .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 9px; }
-    .brand-mark svg { width: 17px; height: 17px; }
+    .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 8px; }
+    .brand-mark svg { width: 20px; height: 20px; }
     .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.5px; }
     .brand-name span { color: var(--green); }
     .side-label { margin: 0 11px 9px; color: #a0a39c; font: 10px var(--mono); letter-spacing: 1px; text-transform: uppercase; }
@@ -55,7 +55,8 @@
     .nav-count { margin-left: auto; color: #a1a59e; font: 11px var(--mono); }
     .side-section { margin-bottom: 29px; }
     .side-spacer { flex: 1; }
-    .daily-card { margin: 0 3px 20px; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; }
+    .daily-card { width: calc(100% - 6px); margin: 0 3px 20px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfa; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+    .daily-card:hover { border-color: #dce5dc; background: #f7faf6; }
     .daily-card-top { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #8b8e86; font-size: 11px; }
     .streak-dot { width: 7px; height: 7px; border-radius: 50%; background: #d3a462; box-shadow: 0 0 0 3px #f7f0e5; }
     .daily-card strong { display: block; font-size: 13px; font-weight: 600; }
@@ -89,7 +90,9 @@
     .pane-label { display: flex; align-items: center; justify-content: space-between; color: #999d96; font: 10px var(--mono); letter-spacing: .9px; text-transform: uppercase; }
     .problem-number { display: flex; align-items: center; gap: 7px; }
     .problem-number span { color: #adb0aa; }
-    .difficulty { padding: 3px 7px; border-radius: 4px; color: #738967; background: #f0f4eb; font: 10px var(--sans); letter-spacing: 0; text-transform: none; }
+    .difficulty { padding: 3px 7px; border-radius: 4px; color: #59794c; background: #eff5e9; font: 10px var(--sans); letter-spacing: 0; text-transform: none; }
+    .difficulty.medium { color: #987038; background: #faf3e6; }
+    .difficulty.hard { color: #a45b54; background: #f9eeec; }
     .problem-title { margin: 26px 0 8px; font: 500 25px/1.2 var(--serif); letter-spacing: -.35px; }
     .problem-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 23px; color: #92968f; font-size: 11px; }
     .meta-dot { color: #c6c8c2; }
@@ -224,13 +227,14 @@
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <a class="brand" href="#" aria-label="Proofline home" style="text-decoration:none;color:inherit">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="3.2" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 12.2 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
         <span class="brand-name">proof<span>line</span></span>
       </a>
       <div class="side-section">
         <p class="side-label">Workspace</p>
         <button class="nav-link" data-nav="Overview"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>Overview</button>
+        <button class="nav-link" data-nav="Daily"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5.5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5v4m8-4v4M4 10h16m-11 4 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily question</button>
         <button class="nav-link active" data-nav="Problems"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h7l4 4V19a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4.5v4h4M9 13h6m-6 3.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Problem set<span class="nav-count" id="problem-set-count">6</span></button>
         <button class="nav-link" data-nav="Bookmarks"><svg viewBox="0 0 24 24" fill="none"><path d="M7 5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V20l-5-3-5 3V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Bookmarks<span class="nav-count" id="bookmark-count">0</span></button>
       </div>
@@ -243,11 +247,11 @@
         <button class="nav-link topic-link" data-topic="Graph theory"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="7" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><path d="m8 7 8-1m-9 3 4 7m6-8-4 7" stroke="currentColor" stroke-width="1.5"/></svg>Graph theory</button>
       </div>
       <div class="side-spacer"></div>
-      <div class="daily-card">
-        <div class="daily-card-top"><span class="streak-dot"></span>YOUR PRACTICE</div>
-        <strong><span id="solved-count">0</span> proofs explored</strong>
-        <small>Every great result starts with a question.</small>
-      </div>
+      <button class="daily-card" id="daily-card" type="button" aria-label="Open today's question">
+        <span class="daily-card-top"><span class="streak-dot"></span>DAILY QUESTION</span>
+        <strong id="daily-card-title">Loading today’s question…</strong>
+        <small id="daily-card-meta"></small>
+      </button>
     </aside>
 
     <main>
@@ -278,8 +282,8 @@
         <section class="workspace" aria-label="Proof practice workspace">
           <article class="problem-pane">
             <div class="pane-label">
-              <span class="problem-number">PROBLEM <span id="problem-number">01</span></span>
-              <span class="difficulty" id="difficulty">Warm-up</span>
+              <span class="problem-number">PROBLEM <span id="problem-number">#1</span></span>
+              <span class="difficulty easy" id="difficulty">Easy</span>
             </div>
             <h2 class="problem-title" id="problem-title">A handshake count</h2>
             <div class="problem-meta"><span id="problem-topic">Combinatorics</span><span class="meta-dot">·</span><span id="problem-time">~10 min</span></div>
@@ -322,7 +326,7 @@
               <span class="keyboard-hint"><kbd>⌘</kbd> + <kbd>↵</kbd> to save</span>
               <div class="action-buttons">
                 <button class="button" id="clear-button" title="Clear your draft"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear</button>
-                <button class="button primary" id="save-button"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Save proof</button>
+                <button class="button primary" id="save-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="3.2" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 12.2 3 3 6-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Submit proof</button>
               </div>
             </div>
           </section>
@@ -370,7 +374,7 @@
   <script>
     const problems = [
       {
-        id: "handshake", topic: "Combinatorics", difficulty: "Warm-up", time: "~10 min",
+        number: 1, id: "handshake", topic: "Combinatorics", difficulty: "Easy", time: "~10 min",
         title: "A handshake count",
         body: `<p>At a gathering, every pair of people shakes hands exactly once. Prove that if there are <em>n</em> people, then the total number of handshakes is</p>
           <div class="math-block">$$\\frac{n(n-1)}{2}.$$</div>`,
@@ -380,7 +384,7 @@
         starter: ""
       },
       {
-        id: "parity", topic: "Number theory", difficulty: "Warm-up", time: "~8 min",
+        number: 2, id: "parity", topic: "Number theory", difficulty: "Easy", time: "~8 min",
         title: "Odd plus odd",
         body: `<p>Prove that the sum of any two odd integers is even.</p>`,
         guidance: `<p>Start from the definition of an odd integer. What does it mean for an integer to be expressible as a particular form?</p>
@@ -389,7 +393,7 @@
         starter: ""
       },
       {
-        id: "infinite-primes", topic: "Number theory", difficulty: "Stretch", time: "~15 min",
+        number: 3, id: "infinite-primes", topic: "Number theory", difficulty: "Medium", time: "~15 min",
         title: "Primes never end",
         body: `<p>Prove that there are infinitely many prime numbers.</p>`,
         guidance: `<p>Suppose instead there were only finitely many primes. Build a number from all of them and ask whether it can be divisible by any prime on your list.</p>
@@ -398,7 +402,7 @@
         starter: ""
       },
       {
-        id: "pigeonhole", topic: "Combinatorics", difficulty: "Warm-up", time: "~10 min",
+        number: 4, id: "pigeonhole", topic: "Combinatorics", difficulty: "Easy", time: "~10 min",
         title: "A shared birthday month",
         body: `<p>Prove that among any 13 people, at least two were born in the same month.</p>`,
         guidance: `<p>There are 12 possible birth months. Connect each person to the month they were born in, then reason about what happens when there are more people than months.</p>
@@ -407,7 +411,7 @@
         starter: ""
       },
       {
-        id: "graph-edges", topic: "Graph theory", difficulty: "Core", time: "~12 min",
+        number: 5, id: "graph-edges", topic: "Graph theory", difficulty: "Medium", time: "~12 min",
         title: "Odd degrees come in pairs",
         body: `<p>Prove that every finite undirected graph has an even number of vertices of odd degree.</p>`,
         guidance: `<p>You may use the identity below. What does it tell you about the parity of the sum of all vertex degrees?</p>
@@ -417,12 +421,156 @@
         starter: ""
       },
       {
-        id: "sqrt2", topic: "Logic & sets", difficulty: "Core", time: "~12 min",
+        number: 6, id: "sqrt2", topic: "Number theory", difficulty: "Medium", time: "~12 min",
         title: "The square root of two",
         body: `<p>Prove that $\\sqrt{2}$ is irrational.</p>`,
         guidance: `<p>Assume $\\sqrt{2}=a/b$ for integers $a,b$ with no common factor. Square both sides and use parity to show both $a$ and $b$ must be even.</p>
           <p>Why does that contradict your choice of $a$ and $b?</p>`,
         hint: `From $a^2=2b^2$, infer that $a$ is even (an integer with an even square is even). Write $a=2k$ and substitute back.`,
+        starter: ""
+      },
+      {
+        number: 7, id: "sum-odds", topic: "Combinatorics", difficulty: "Easy", time: "~10 min",
+        title: "The sum of the first odd numbers",
+        body: `<p>Prove that for every positive integer <em>n</em>,</p><div class="math-block">$$1+3+5+\\cdots +(2n-1)=n^2.$$</div>`,
+        guidance: `<p>Try mathematical induction. Compare the sum for $n+1$ with the sum for $n$.</p>`,
+        hint: `The next odd number is $2n+1$, and $n^2+(2n+1)=(n+1)^2$.`,
+        starter: ""
+      },
+      {
+        number: 8, id: "consecutive-product", topic: "Number theory", difficulty: "Easy", time: "~8 min",
+        title: "A consecutive product is even",
+        body: `<p>Prove that the product of any two consecutive integers is even.</p>`,
+        guidance: `<p>Consider whether the first integer is even or odd.</p>`,
+        hint: `Among any two consecutive integers, one is divisible by 2.`,
+        starter: ""
+      },
+      {
+        number: 9, id: "set-difference", topic: "Logic & sets", difficulty: "Easy", time: "~10 min",
+        title: "Difference over a union",
+        body: `<p>For any sets $A,B,C$, prove that</p><div class="math-block">$$A\\setminus(B\\cup C)=(A\\setminus B)\\cap(A\\setminus C).$$</div>`,
+        guidance: `<p>To prove two sets are equal, show that an arbitrary element belongs to the left-hand side exactly when it belongs to the right-hand side.</p>`,
+        hint: `Translate membership in a set difference into “belongs to the first set and does not belong to the second.”`,
+        starter: ""
+      },
+      {
+        number: 10, id: "triangle-inequality", topic: "Logic & sets", difficulty: "Medium", time: "~12 min",
+        title: "The triangle inequality",
+        body: `<p>For all real numbers $x,y$, prove that</p><div class="math-block">$$|x+y|\\leq |x|+|y|.$$</div>`,
+        guidance: `<p>Use $-|x|\\leq x\\leq |x|$ and the corresponding inequalities for $y$, then bound $x+y$.</p>`,
+        hint: `Add the upper bounds to get $x+y\\leq |x|+|y|$. Apply the same argument to $-(x+y)$ to bound its negative.`,
+        starter: ""
+      },
+      {
+        number: 11, id: "euclid-lemma", topic: "Number theory", difficulty: "Medium", time: "~15 min",
+        title: "Euclid's lemma",
+        body: `<p>Let $a,b,c$ be integers. Prove that if $\\gcd(a,b)=1$ and $a\\mid bc$, then $a\\mid c$.</p>`,
+        guidance: `<p>Use the fact that coprime integers satisfy Bézout's identity.</p>`,
+        hint: `Choose integers $u,v$ with $ua+vb=1$. Multiply by $c$ and use the assumption that $a$ divides $bc$.`,
+        starter: ""
+      },
+      {
+        number: 12, id: "binomial-recurrence", topic: "Combinatorics", difficulty: "Medium", time: "~12 min",
+        title: "Pascal's identity",
+        body: `<p>For integers $n\\geq 1$ and $1\\leq k\\leq n$, prove that</p><div class="math-block">$$\\binom{n}{k}=\\binom{n-1}{k}+\\binom{n-1}{k-1}.$$</div>`,
+        guidance: `<p>Count the $k$-element subsets of an $n$-element set, separating them according to whether they contain one fixed element.</p>`,
+        hint: `If the fixed element is excluded, choose all $k$ elements from the other $n-1$. If included, choose the remaining $k-1$.`,
+        starter: ""
+      },
+      {
+        number: 13, id: "tree-edges", topic: "Graph theory", difficulty: "Medium", time: "~15 min",
+        title: "Edges in a tree",
+        body: `<p>Prove that every finite tree with $n$ vertices has exactly $n-1$ edges.</p>`,
+        guidance: `<p>Use induction on the number of vertices. A finite tree with at least two vertices has a leaf.</p>`,
+        hint: `Remove a leaf and its single incident edge. The remaining graph is still a tree; apply induction.`,
+        starter: ""
+      },
+      {
+        number: 14, id: "divisibility-transitive", topic: "Number theory", difficulty: "Easy", time: "~8 min",
+        title: "Divisibility is transitive",
+        body: `<p>For integers $a,b,c$, prove that if $a\\mid b$ and $b\\mid c$, then $a\\mid c$.</p>`,
+        guidance: `<p>Write each divisibility statement using its definition.</p>`,
+        hint: `There are integers $r,s$ such that $b=ar$ and $c=bs$. Substitute the first equation into the second.`,
+        starter: ""
+      },
+      {
+        number: 15, id: "cantor", topic: "Logic & sets", difficulty: "Hard", time: "~20 min",
+        title: "Cantor's theorem",
+        body: `<p>For every set $A$, prove that there is no surjection from $A$ onto its power set $\\mathcal{P}(A)$.</p>`,
+        guidance: `<p>Assume a surjection exists. Define a subset of $A$ by testing each element against its own image.</p>`,
+        hint: `Let $S=\\{a\\in A:a\\notin f(a)\\}$. Since $f$ is onto, $S=f(s)$ for some $s\\in A$. Ask whether $s\\in S$.`,
+        starter: ""
+      },
+      {
+        number: 16, id: "rationals-countable", topic: "Logic & sets", difficulty: "Hard", time: "~20 min",
+        title: "The rationals are countable",
+        body: `<p>Prove that the set of rational numbers $\\mathbb{Q}$ is countable.</p>`,
+        guidance: `<p>Represent each rational as a reduced fraction. Think about listing integer pairs in order of increasing size.</p>`,
+        hint: `Enumerate pairs $(p,q)$ with $p\\in\\mathbb{Z}$ and $q\\in\\mathbb{N}$ by diagonals, and keep only pairs with $\\gcd(|p|,q)=1$.`,
+        starter: ""
+      },
+      {
+        number: 17, id: "divisible-difference", topic: "Combinatorics", difficulty: "Medium", time: "~12 min",
+        title: "A difference divisible by n",
+        body: `<p>Prove that among any $n+1$ integers, there are two whose difference is divisible by $n$, for every positive integer $n$.</p>`,
+        guidance: `<p>Classify the integers by their remainders after division by $n$.</p>`,
+        hint: `There are only $n$ possible remainders: $0,1,\\ldots,n-1$.`,
+        starter: ""
+      },
+      {
+        number: 18, id: "finite-injection", topic: "Logic & sets", difficulty: "Medium", time: "~12 min",
+        title: "Finite injections are surjections",
+        body: `<p>Let $A$ be a finite set and $f:A\\to A$ be injective. Prove that $f$ is surjective.</p>`,
+        guidance: `<p>Compare the size of the image $f(A)$ with the size of $A$.</p>`,
+        hint: `An injection maps distinct elements to distinct elements, so $f(A)$ has exactly $|A|$ elements and is a subset of $A$.`,
+        starter: ""
+      },
+      {
+        number: 19, id: "no-largest-integer", topic: "Number theory", difficulty: "Easy", time: "~6 min",
+        title: "There is no largest integer",
+        body: `<p>Prove that the integers have no largest element.</p>`,
+        guidance: `<p>Start with an arbitrary integer and construct a larger one.</p>`,
+        hint: `For any integer $n$, compare it with $n+1$.`,
+        starter: ""
+      },
+      {
+        number: 20, id: "prime-factor", topic: "Number theory", difficulty: "Medium", time: "~12 min",
+        title: "Every integer greater than one has a prime divisor",
+        body: `<p>Prove that every integer $n>1$ has a prime divisor.</p>`,
+        guidance: `<p>Consider the smallest divisor of $n$ that is greater than 1.</p>`,
+        hint: `If that smallest divisor were composite, one of its proper factors greater than 1 would also divide $n$.`,
+        starter: ""
+      },
+      {
+        number: 21, id: "tournament-path", topic: "Graph theory", difficulty: "Hard", time: "~20 min",
+        title: "A path through a tournament",
+        body: `<p>A tournament is an orientation of a complete graph. Prove that every finite tournament has a directed Hamiltonian path.</p>`,
+        guidance: `<p>Use induction on the number of vertices and insert one new vertex into a Hamiltonian path of the smaller tournament.</p>`,
+        hint: `Along the existing path, find where the directions change from pointing toward the new vertex to pointing away from it. Insert the vertex at that point.`,
+        starter: ""
+      },
+      {
+        number: 22, id: "connected-edges", topic: "Graph theory", difficulty: "Medium", time: "~12 min",
+        title: "A connected graph has enough edges",
+        body: `<p>Prove that every finite connected graph with $n$ vertices has at least $n-1$ edges.</p>`,
+        guidance: `<p>Start from one vertex and grow a set of reached vertices using connectivity.</p>`,
+        hint: `Each time you add a new vertex to the reached set, you need an edge connecting it to a vertex already reached.`,
+        starter: ""
+      },
+      {
+        number: 23, id: "square-mod-four", topic: "Number theory", difficulty: "Medium", time: "~10 min",
+        title: "Squares modulo four",
+        body: `<p>Prove that the square of every integer is congruent to either $0$ or $1$ modulo $4$.</p>`,
+        guidance: `<p>Classify an integer by its possible remainders modulo $4$.</p>`,
+        hint: `Write the integer as one of $4k$, $4k+1$, $4k+2$, or $4k+3$, then square each form.`,
+        starter: ""
+      },
+      {
+        number: 24, id: "subset-count", topic: "Combinatorics", difficulty: "Easy", time: "~10 min",
+        title: "Counting all subsets",
+        body: `<p>Prove that a finite set with $n$ elements has exactly $2^n$ subsets.</p>`,
+        guidance: `<p>Count the subsets by their size, then use the binomial theorem or count the choices independently for each element.</p>`,
+        hint: `For each element, a subset has two choices: include it or leave it out.`,
         starter: ""
       }
     ];
@@ -433,6 +581,29 @@
     let activeProblem = problems[0];
     let activeTopic = "All topics";
     let toastTimer;
+
+    function getLocalDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getDailyProblem() {
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const firstDay = Date.UTC(2026, 0, 1);
+      const dayNumber = Math.floor((today - firstDay) / 86400000);
+      const index = ((dayNumber % problems.length) + problems.length) % problems.length;
+      return problems[index];
+    }
+
+    function isDailyComplete() {
+      try {
+        return localStorage.getItem("proofline:daily-completed") === getLocalDateKey();
+      } catch (error) {
+        console.error("Could not read daily question progress:", error);
+        return false;
+      }
+    }
 
     function showToast(message) {
       const toast = $("#toast");
@@ -466,7 +637,6 @@
     function updateCounts() {
       const explored = getSavedSet("proofline:explored").length;
       const bookmarks = getSavedSet("proofline:bookmarks").length;
-      $("#solved-count").textContent = explored;
       $("#header-solved").textContent = explored;
       $("#bookmark-count").textContent = bookmarks;
       $("#journey-count").textContent = explored;
@@ -474,6 +644,9 @@
       $("#problem-set-count").textContent = problems.length;
       $("#progress-fill").style.width = `${Math.min(100, (explored / problems.length) * 100)}%`;
       $("#bookmark-button").style.color = getSavedSet("proofline:bookmarks").includes(activeProblem.id) ? "#52745a" : "";
+      const dailyProblem = getDailyProblem();
+      $("#daily-card-title").textContent = dailyProblem.title;
+      $("#daily-card-meta").textContent = `#${dailyProblem.number} · ${dailyProblem.difficulty} · ${isDailyComplete() ? "Completed today" : "Open today's question →"}`;
       updateOverview();
     }
 
@@ -489,7 +662,7 @@
 
       const list = $("#overview-problem-list");
       list.replaceChildren();
-      problems.forEach((problem, index) => {
+      problems.forEach((problem) => {
         const row = document.createElement("button");
         row.type = "button";
         row.className = "overview-problem";
@@ -497,7 +670,7 @@
 
         const number = document.createElement("span");
         number.className = "overview-problem-index";
-        number.textContent = String(index + 1).padStart(2, "0");
+        number.textContent = `#${problem.number}`;
 
         const details = document.createElement("span");
         details.className = "overview-problem-main";
@@ -541,8 +714,9 @@
 
     function renderProblem(problem) {
       activeProblem = problem;
-      $("#problem-number").textContent = String(problems.indexOf(problem) + 1).padStart(2, "0");
+      $("#problem-number").textContent = `#${problem.number}`;
       $("#difficulty").textContent = problem.difficulty;
+      $("#difficulty").className = `difficulty ${problem.difficulty.toLowerCase()}`;
       $("#problem-title").textContent = problem.title;
       $("#problem-topic").textContent = problem.topic;
       $("#problem-time").textContent = problem.time;
@@ -593,8 +767,11 @@
             explored.push(activeProblem.id);
             localStorage.setItem("proofline:explored", JSON.stringify(explored));
           }
+          if (activeProblem.id === getDailyProblem().id) {
+            localStorage.setItem("proofline:daily-completed", getLocalDateKey());
+          }
           updateCounts();
-          showToast("Draft saved locally. Proof checking isn't available yet.");
+          showToast("Proof saved in this browser. Automatic checking isn't available yet.");
         } else {
           $("#saved-status span").textContent = "Saved locally";
           showToast("Draft saved in this browser.");
@@ -724,6 +901,8 @@
         const section = link.dataset.nav;
         if (section === "Overview") {
           showOverview();
+        } else if (section === "Daily") {
+          showPractice(getDailyProblem(), "Daily");
         } else if (section === "Problems") {
           showPractice();
         } else if (section === "Bookmarks") {
@@ -740,6 +919,7 @@
     });
 
     $("#continue-button").addEventListener("click", () => showPractice());
+    $("#daily-card").addEventListener("click", () => showPractice(getDailyProblem(), "Daily"));
     $("#overview-problem-list").addEventListener("click", (event) => {
       const row = event.target.closest("[data-problem-id]");
       if (!row) return;
@@ -762,7 +942,7 @@
       }
     });
 
-    renderProblem(problems[0]);
+    renderProblem(getDailyProblem());
   </script>
 </body>
 </html>
